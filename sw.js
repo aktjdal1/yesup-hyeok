@@ -1,3 +1,4 @@
+// 예숲감리 웹 V0.3: GPS 트랙 연결 수정. 기존 캐시 유지.
 const CACHE='yesup-gamri-shell-v2',HOME=new URL('./',self.registration.scope).href;
 const libs=['ol@10.6.1/ol.css','ol@10.6.1/dist/ol.js','proj4@2.15.0/dist/proj4.js','polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js'].map(x=>'https://cdn.jsdelivr.net/npm/'+x);
 async function latest(){
