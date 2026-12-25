@@ -1,1 +1,23 @@
-{"version":1,"drawings":[]}
+{
+  "version": 1,
+  "drawings": [
+    {
+      "id": "test-boundary",
+      "name": "현장경계",
+      "file": "현장경계_현장수정_5186(2).dxf",
+      "crs": "5186"
+    },
+    {
+      "id": "test-yongun",
+      "name": "용운동",
+      "file": "용운동.dxf",
+      "crs": "5186"
+    },
+    {
+      "id": "test-open-line",
+      "name": "선 임",
+      "file": "선 임.dxf",
+      "crs": "5186"
+    }
+  ]
+}
