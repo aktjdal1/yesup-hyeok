@@ -1,0 +1,20 @@
+---
+layout: null
+---
+{"version":1,"drawings":[
+{%- assign first_dxf = true -%}
+{%- for f in site.static_files -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- assign expected = '/shared-drawings/' | append: f.name -%}
+  {%- if ext == '.dxf' and f.path == expected -%}
+    {%- assign crs = '5186' -%}
+    {%- if f.basename contains '_5185' -%}{%- assign crs = '5185' -%}
+    {%- elsif f.basename contains '_5187' -%}{%- assign crs = '5187' -%}
+    {%- elsif f.basename contains '_5179' -%}{%- assign crs = '5179' -%}
+    {%- endif -%}
+    {%- unless first_dxf -%},{%- endunless -%}
+    {"id":{{ f.name | jsonify }},"name":{{ f.basename | jsonify }},"file":{{ f.name | jsonify }},"crs":{{ crs | jsonify }},"revision":{{ f.modified_time | date_to_xmlschema | jsonify }}}
+    {%- assign first_dxf = false -%}
+  {%- endif -%}
+{%- endfor -%}
+]}

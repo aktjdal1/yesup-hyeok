@@ -1,4 +1,4 @@
-const CACHE='yesup-gamri-shell-v1',HOME=new URL('./',self.registration.scope).href;
+const CACHE='yesup-gamri-shell-v2',HOME=new URL('./',self.registration.scope).href;
 const libs=['ol@10.6.1/ol.css','ol@10.6.1/dist/ol.js','proj4@2.15.0/dist/proj4.js','polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js'].map(x=>'https://cdn.jsdelivr.net/npm/'+x);
 async function latest(){
  const c=await caches.open(CACHE);
@@ -22,6 +22,6 @@ self.addEventListener('fetch',e=>{
  else if(libs.includes(req.url))e.respondWith(caches.open(CACHE).then(async c=>(await c.match(req.url))||fetch(req)));
  else if(req.url.startsWith(HOME)&&!req.url.startsWith(HOME+'sw.js'))e.respondWith(caches.open(CACHE).then(async c=>{
  try{const r=await fetch(req);if(r.ok&&!r.redirected)await c.put(req,r.clone()).catch(()=>{});return r;}
- catch(err){const old=await c.match(req);if(old)return old;throw err;}
+ catch(err){const old=await c.match(req);if(old){if(new URL(req.url).pathname.endsWith('/common-list.json')){const h=new Headers(old.headers);h.set('X-Yesup-Cached','1');return new Response(await old.blob(),{status:old.status,statusText:old.statusText,headers:h});}return old;}throw err;}
  }));
 });
